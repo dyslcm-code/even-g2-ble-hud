@@ -1,0 +1,23 @@
+{
+  "name": "even-g2-tmap-hud",
+  "version": "1.0.0",
+  "description": "T-Map HUD for Even G2 Glasses",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "build": "tsc",
+    "test": "jest",
+    "lint": "tsc --noEmit",
+    "test:integration": "jest tests/integration --runInBand"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/jest": "^29.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "eslint": "^8.0.0"
+  }
+}

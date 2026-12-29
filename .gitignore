@@ -1,0 +1,6 @@
+node_modules/
+dist/
+_snapshot_evenhub_mtu/
+logs/
+PR_BODY.md
+RELEASE_NOTES.md
