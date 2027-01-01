@@ -1,4 +1,3 @@
-import { describe, expect, it } from "vitest";
 import {
   BleFrameAssembler,
   DEFAULT_BLE_CHUNK_BYTES,
@@ -42,6 +41,9 @@ describe("EvenHub MTU & BleFrameAssembler (mtu-1 / mtu-2)", () => {
       seq: 1,
       mode: "CAR",
       turn: "300m 앞 교차로에서 우회전 후 고속도로 진입 차로를 유지하세요",
+      primary: "우회전",
+      remainM: 300,
+      remainSec: 35,
     };
     const wirePacket = serializeHudFrame(frame);
     const chunks = chunkPacketByMtu(wirePacket, DEFAULT_BLE_CHUNK_BYTES);
@@ -72,6 +74,9 @@ describe("EvenHub MTU & BleFrameAssembler (mtu-1 / mtu-2)", () => {
       seq: 2,
       mode: "WALK",
       turn: "50m 직진",
+      primary: "직진",
+      remainM: 50,
+      remainSec: 40,
     };
     const corrupted = Buffer.from(serializeHudFrame(frame));
     corrupted[corrupted.length - 1] ^= 0xff;
